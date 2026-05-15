@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LMG Shakuntala — Chalo, Ghar Chalen.</title>
+<meta name="description" content="LMG Shakuntala — Launching 2026. Chalo, Ghar Chalen." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Tiro+Devanagari+Hindi:ital@0;1&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #f5ecd9;
+    --ivory-soft: #ede2c8;
+    --gold: #b8893a;
+    --gold-light: #d4a857;
+    --gold-deep: #8a6324;
+    --ink: #2c1810;
+    --shadow: rgba(44, 24, 16, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Paper texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at top, rgba(184, 137, 58, 0.08), transparent 60%),
+      radial-gradient(ellipse at bottom, rgba(138, 99, 36, 0.06), transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Grain overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .container {
+    position: relative;
+    z-index: 3;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+
+  /* Top ornament */
+  .top-mark {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    opacity: 0;
+    animation: fadeIn 1.4s ease 0.2s forwards;
+  }
+
+  /* Main composition */
+  .main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    max-width: 720px;
+    margin: 2rem 0;
+  }
+
+  /* Decorative mandala-style separator */
+  .ornament {
+    width: 200px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeIn 1.6s ease 0.6s forwards;
+  }
+
+  .ornament svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Brand mark */
+  .brand {
+    opacity: 0;
+    animation: rise 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.8s forwards;
+  }
+
+  .brand-lmg {
+    font-family: 'Cinzel', serif;
+    font-weight: 400;
+    font-size: clamp(0.85rem, 2vw, 1.1rem);
+    letter-spacing: 0.6em;
+    color: var(--gold-deep);
+    margin-bottom: 1rem;
+    padding-left: 0.6em;
+  }
+
+  .brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(3.5rem, 12vw, 7rem);
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    background: linear-gradient(135deg, #2c1810 0%, #8a6324 50%, #2c1810 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .brand-devanagari {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    color: var(--gold);
+    margin-top: 0.5rem;
+    font-style: italic;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeIn 1.6s ease 1.4s forwards;
+  }
+
+  /* Tagline */
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    color: var(--ink);
+    letter-spacing: 0.08em;
+    opacity: 0;
+    animation: rise 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 1.6s forwards;
+    position: relative;
+    padding: 0.5rem 2rem;
+  }
+
+  .tagline::before,
+  .tagline::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 1.5rem;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .tagline::before { left: -0.5rem; }
+  .tagline::after { right: -0.5rem; }
+
+  /* Coming soon block */
+  .footer-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    opacity: 0;
+    animation: fadeIn 1.8s ease 2s forwards;
+  }
+
+  .launching {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.5em;
+    color: var(--gold-deep);
+    padding-left: 0.5em;
+  }
+
+  .year {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    position: relative;
+  }
+
+  .year-dot {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin: 0 0.8rem;
+    vertical-align: middle;
+    transform: translateY(-0.3em);
+  }
+
+  .contact {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+  }
+
+  .contact a {
+    color: var(--gold-deep);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s ease, color 0.4s ease;
+    padding-bottom: 2px;
+  }
+
+  .contact a:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .contact-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--gold-deep);
+    margin-bottom: 0.5rem;
+    display: block;
+    padding-left: 0.4em;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  .ornament svg path,
+  .ornament svg circle {
+    animation: shimmer 4s ease-in-out infinite;
+  }
+
+  /* Corner ornaments */
+  .corner {
+    position: fixed;
+    width: 100px;
+    height: 100px;
+    z-index: 3;
+    opacity: 0;
+    animation: fadeIn 2s ease 2.5s forwards;
+  }
+
+  .corner svg {
+    width: 100%;
+    height: 100%;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 0.5;
+    opacity: 0.7;
+  }
+
+  .corner-tl { top: 1.5rem; left: 1.5rem; }
+  .corner-tr { top: 1.5rem; right: 1.5rem; transform: scaleX(-1); }
+  .corner-bl { bottom: 1.5rem; left: 1.5rem; transform: scaleY(-1); }
+  .corner-br { bottom: 1.5rem; right: 1.5rem; transform: scale(-1, -1); }
+
+  @media (max-width: 600px) {
+    .corner { width: 60px; height: 60px; }
+    .corner-tl, .corner-tr { top: 0.8rem; }
+    .corner-bl, .corner-br { bottom: 0.8rem; }
+    .corner-tl, .corner-bl { left: 0.8rem; }
+    .corner-tr, .corner-br { right: 0.8rem; }
+    .container { padding: 4rem 1rem; }
+    .tagline { padding: 0.5rem 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Corner flourishes -->
+  <div class="corner corner-tl">
+    <svg viewBox="0 0 100 100">
+      <path d="M 10 10 L 40 10 M 10 10 L 10 40 M 10 10 Q 25 25 40 40" />
+      <circle cx="10" cy="10" r="2" fill="currentColor" stroke="none" />
+    </svg>
+  </div>
+  <div class="corner corner-tr">
+    <svg viewBox="0 0 100 100">
+      <path d="M 10 10 L 40 10 M 10 10 L 10 40 M 10 10 Q 25 25 40 40" />
+      <circle cx="10" cy="10" r="2" fill="currentColor" stroke="none" />
+    </svg>
+  </div>
+  <div class="corner corner-bl">
+    <svg viewBox="0 0 100 100">
+      <path d="M 10 10 L 40 10 M 10 10 L 10 40 M 10 10 Q 25 25 40 40" />
+      <circle cx="10" cy="10" r="2" fill="currentColor" stroke="none" />
+    </svg>
+  </div>
+  <div class="corner corner-br">
+    <svg viewBox="0 0 100 100">
+      <path d="M 10 10 L 40 10 M 10 10 L 10 40 M 10 10 Q 25 25 40 40" />
+      <circle cx="10" cy="10" r="2" fill="currentColor" stroke="none" />
+    </svg>
+  </div>
+
+  <div class="container">
+
+    <div class="top-mark">॥ शकुन्तला ॥</div>
+
+    <div class="main">
+
+      <div class="ornament">
+        <svg viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#b8893a" fill="none" stroke-width="0.8">
+            <line x1="0" y1="20" x2="70" y2="20" />
+            <line x1="130" y1="20" x2="200" y2="20" />
+            <circle cx="100" cy="20" r="8" />
+            <circle cx="100" cy="20" r="3" fill="#b8893a" />
+            <path d="M 85 20 Q 92 12 100 12 Q 108 12 115 20" />
+            <path d="M 85 20 Q 92 28 100 28 Q 108 28 115 20" />
+            <circle cx="80" cy="20" r="1.5" fill="#b8893a" />
+            <circle cx="120" cy="20" r="1.5" fill="#b8893a" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="brand">
+        <div class="brand-lmg">L · M · G</div>
+        <div class="brand-name">Shakuntala</div>
+        <div class="brand-devanagari">शकुन्तला</div>
+      </div>
+
+      <div class="tagline">Chalo, Ghar Chalen.</div>
+
+      <div class="ornament">
+        <svg viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#b8893a" fill="none" stroke-width="0.8">
+            <line x1="0" y1="20" x2="70" y2="20" />
+            <line x1="130" y1="20" x2="200" y2="20" />
+            <circle cx="100" cy="20" r="8" />
+            <circle cx="100" cy="20" r="3" fill="#b8893a" />
+            <path d="M 85 20 Q 92 12 100 12 Q 108 12 115 20" />
+            <path d="M 85 20 Q 92 28 100 28 Q 108 28 115 20" />
+            <circle cx="80" cy="20" r="1.5" fill="#b8893a" />
+            <circle cx="120" cy="20" r="1.5" fill="#b8893a" />
+          </g>
+        </svg>
+      </div>
+
+    </div>
+
+    <div class="footer-block">
+      <div class="launching">LAUNCHING</div>
+      <div class="year">2 <span class="year-dot"></span> 0 <span class="year-dot"></span> 2 <span class="year-dot"></span> 6</div>
+
+      <div class="contact">
+        <span class="contact-label">FOR ENQUIRIES</span>
+        <a href="mailto:Lalitmodi@hotmail.com">Lalitmodi@hotmail.com</a>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
